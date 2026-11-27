@@ -1,0 +1,5 @@
+.chrome-preview*/
+.edge-preview/
+preview-*.png
+*.tar.gz
+outputs/
