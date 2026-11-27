@@ -3,3 +3,5 @@
 preview-*.png
 *.tar.gz
 outputs/
+node_modules/
+.vite/
