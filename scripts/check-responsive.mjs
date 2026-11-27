@@ -54,8 +54,35 @@ try {
     if (scrollbarWidth !== "none") {
       errors.push(`Scrollbar is visible: ${scrollbarWidth}`);
     }
+    const background = await page.evaluate(() => ({
+      color: getComputedStyle(document.body).backgroundColor,
+      hasGrain: Boolean(document.querySelector(".grain")),
+    }));
+    if (background.color !== "rgb(0, 0, 0)" || background.hasGrain) {
+      errors.push("The page background is not solid black.");
+    }
 
     if (width > 900) {
+      const firstLetter = page.locator(".hero-letter").first();
+      const secondLetter = page.locator(".hero-letter").nth(1);
+      await firstLetter.hover();
+      await page.waitForTimeout(250);
+      const letterHover = await page.evaluate(() => ({
+        cursor: getComputedStyle(document.querySelector(".hero-letter")).cursor,
+        hovered: getComputedStyle(document.querySelector(".hero-letter")).color,
+        adjacent: getComputedStyle(document.querySelectorAll(".hero-letter")[1])
+          .color,
+      }));
+      if (
+        letterHover.cursor !== "default" ||
+        letterHover.hovered === letterHover.adjacent
+      ) {
+        errors.push(
+          "Hero letter hover did not darken one letter with an arrow cursor.",
+        );
+      }
+      await secondLetter.hover();
+
       await page.evaluate(() => window.scrollTo(0, 200));
       await page.waitForTimeout(150);
       const fadingOut = await page
@@ -70,6 +97,66 @@ try {
         .evaluate((element) => Number(getComputedStyle(element).opacity));
       if (fadedIn < 0.98) {
         errors.push("Desktop navigation did not return after scrolling.");
+      }
+
+      const socialItems = page.locator(".social-item");
+      const socialLabels = [
+        "nayansuthar969@gmail.com",
+        "nayansuthar-1",
+        "nayansuthar7",
+      ];
+      for (let index = 0; index < socialLabels.length; index++) {
+        const item = socialItems.nth(index);
+        const icon = item.locator(".social-icon");
+        const popover = item.locator(".social-popover");
+        await icon.hover();
+        await page.waitForTimeout(250);
+        if (
+          (await popover.textContent())?.trim() !== socialLabels[index] ||
+          !(await popover.isVisible())
+        ) {
+          errors.push(`Social label ${index} did not appear on icon hover.`);
+        }
+        await popover.hover();
+        if (!(await popover.isVisible())) {
+          errors.push(`Social label ${index} disappeared on pointer move.`);
+        }
+        await page.mouse.move(0, 200);
+        await page.waitForTimeout(250);
+        if (await popover.isVisible()) {
+          errors.push(`Social label ${index} remained after pointer exit.`);
+        }
+      }
+      const gmailHref = await socialItems
+        .first()
+        .locator(".social-icon")
+        .getAttribute("href");
+      if (
+        !gmailHref?.startsWith("https://mail.google.com/mail/") ||
+        !gmailHref.includes("to=nayansuthar969%40gmail.com")
+      ) {
+        errors.push("Gmail icon does not open a preaddressed compose view.");
+      }
+
+      const skillTools = page.locator(".skill-tool");
+      if ((await skillTools.count()) !== 25) {
+        errors.push("The skills section is missing technology logos.");
+      }
+      const codexTool = page.locator('.skill-tool[aria-label="Codex"]');
+      await codexTool.hover();
+      await page.waitForTimeout(250);
+      const codexTooltip = codexTool.locator(".skill-tooltip");
+      if (!(await codexTooltip.isVisible())) {
+        errors.push("Skill name did not appear on logo hover.");
+      }
+      await codexTooltip.hover();
+      if (!(await codexTooltip.isVisible())) {
+        errors.push("Skill name disappeared while hovering over it.");
+      }
+      await page.mouse.move(0, 200);
+      await page.waitForTimeout(250);
+      if (await codexTooltip.isVisible()) {
+        errors.push("Skill name remained after leaving the logo.");
       }
     }
 
@@ -90,6 +177,13 @@ try {
     }));
 
     if (width <= 900) {
+      const codexTool = page.locator('.skill-tool[aria-label="Codex"]');
+      await codexTool.focus();
+      await page.waitForTimeout(250);
+      if (!(await codexTool.locator(".skill-tooltip").isVisible())) {
+        errors.push("Skill name did not appear when focused on mobile.");
+      }
+      await codexTool.evaluate((element) => element.blur());
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.locator(".menu-toggle").click();
       if (

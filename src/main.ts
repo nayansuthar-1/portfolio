@@ -108,7 +108,7 @@ if (reducedMotion.matches) {
   );
 
   animate(
-    ".hero h1 span",
+    ".hero h1 > span",
     { opacity: [0, 1], transform: ["translateY(35px)", "translateY(0px)"] },
     { duration: 0.9, delay: stagger(0.12), ease: [0.2, 0.75, 0.2, 1] },
   );

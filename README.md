@@ -31,9 +31,11 @@ Upload the generated `dist/` folder to any static host. The Vite base path is re
 - `index.html`: text, project cards, links, and page structure
 - `src/styles.css`: colors, typography, layout, and responsive rules
 - `src/main.ts`: navigation and motion effects
-- `public/assets/`: temporary images; replace these with your own photos later
+- `public/assets/`: temporary images and locally bundled skill logos; replace the photos with your own later
 
 The current hero portrait is AI-generated and **does not depict Nayan**. The two supporting images are also generated placeholders. Project links, email, GitHub, and LinkedIn came from Nayan. A direct Google Play URL for ZopiqNow was not supplied, so its card links to the project website.
+
+The skill logos in `public/assets/tech/` come from [Simple Icons](https://simpleicons.org/), except the Codex mark from [Lobe Icons](https://github.com/lobehub/lobe-icons). Their visible gray shades are based on the brands' original colors. They are stored with the site, so the published page does not depend on an icon CDN.
 
 ## Responsive check
 
