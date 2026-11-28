@@ -29,8 +29,11 @@ Upload the generated `dist/` folder to any static host. The Vite base path is re
 ## Edit the portfolio
 
 - `index.html`: text, project cards, links, and page structure
+- `projects/*/index.html`: individual SmartShala, ZopiqNow, and AegisLead case studies
 - `src/styles.css`: colors, typography, layout, and responsive rules
+- `src/case-study.css`: shared case study layout and responsive styles
 - `src/main.ts`: navigation and motion effects
+- `public/assets/case-studies/`: screenshots captured from the products' public websites
 - `public/assets/`: temporary images and locally bundled skill logos; replace the photos with your own later
 
 The current hero portrait is AI-generated and **does not depict Nayan**. The two supporting images are also generated placeholders. Project links, email, GitHub, and LinkedIn came from Nayan. A direct Google Play URL for ZopiqNow was not supplied, so its card links to the project website.

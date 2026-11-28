@@ -110,12 +110,13 @@ export default {
       } catch (error) { return json({ error: error instanceof Error ? error.message : "The audit failed." }, 502); }
     }
     if (url.pathname.startsWith("/api/")) return json({ error: "Not found." }, 404);
-    const path = decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname);
+    const requestedPath = decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname);
+    const path = ASSETS[requestedPath] ? requestedPath : `${requestedPath}${requestedPath.endsWith("/") ? "" : "/"}index.html`;
     const encoded = ASSETS[path];
     if (!encoded) return new Response("Not found", { status: 404 });
     const binary = atob(encoded);
     const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
     const ext = path.split(".").pop();
-    return new Response(bytes, { headers: { "content-type": `${types[ext] || "application/octet-stream"}${ext === "html" || ext === "css" || ext === "js" ? "; charset=utf-8" : ""}`, "cache-control": path === "/index.html" ? "no-cache" : "public, max-age=86400" } });
+    return new Response(bytes, { headers: { "content-type": `${types[ext] || "application/octet-stream"}${ext === "html" || ext === "css" || ext === "js" ? "; charset=utf-8" : ""}`, "cache-control": path.endsWith("/index.html") ? "no-cache" : "public, max-age=86400" } });
   }
 };

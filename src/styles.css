@@ -1164,6 +1164,9 @@ img {
 .project-secondary:hover {
   color: #fff;
 }
+.case-study-link {
+  margin-right: 22px;
+}
 @media (max-width: 700px) {
   .hero-title-foot {
     display: block;
