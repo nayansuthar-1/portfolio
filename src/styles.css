@@ -213,7 +213,6 @@ img {
 .hero-title-foot span,
 .work-index,
 .work-type,
-.placeholder-note,
 .editorial-list > div > span,
 .footer {
   font-size: 0.72rem;
@@ -598,12 +597,6 @@ img {
 .work-type {
   text-align: right;
 }
-.placeholder-note {
-  color: #74736f !important;
-  margin-top: 34px !important;
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-}
 .skills-section {
   background: #151515;
 }
@@ -759,6 +752,13 @@ img {
   font-size: clamp(1.8rem, 3.2vw, 3.4rem);
   font-weight: 400;
   line-height: 1;
+}
+.journey-description {
+  max-width: 780px;
+  margin: 30px 0 0;
+  color: #bab8b3;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 .collaboration-section {
   background: #171717;
