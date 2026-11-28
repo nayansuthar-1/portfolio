@@ -125,3 +125,27 @@ if (reducedMotion.matches) {
 document.querySelectorAll<HTMLElement>("[data-year]").forEach((year) => {
   year.textContent = String(new Date().getFullYear());
 });
+
+const avatarWidget = document.querySelector<HTMLElement>("#avatar-widget");
+const avatarTrigger = document.querySelector<HTMLButtonElement>("#avatar-trigger");
+const avatarMessage = document.querySelector<HTMLElement>("#avatar-message");
+
+if (avatarWidget && avatarTrigger && avatarMessage) {
+  const closeGreeting = () => {
+    avatarMessage.hidden = true;
+    avatarTrigger.setAttribute("aria-expanded", "false");
+  };
+
+  avatarTrigger.addEventListener("click", () => {
+    const opening = avatarMessage.hidden;
+    avatarMessage.hidden = !opening;
+    avatarTrigger.setAttribute("aria-expanded", String(opening));
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (!avatarWidget.contains(event.target as Node)) closeGreeting();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeGreeting();
+  });
+}
