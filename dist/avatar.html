@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080808" />
+    <meta name="description" content="An interactive first 3D head prototype of Nayan Suthar." />
+    <title>3D Head Trial — Nayan Suthar</title>
+    <script type="module" crossorigin src="./assets/avatar-Bo1wGAwU.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="stylesheet" crossorigin href="./assets/avatar-Cum1JAO4.css">
+  </head>
+  <body>
+    <main class="avatar-page">
+      <header class="avatar-header">
+        <a class="avatar-wordmark" href="/">NS<span>.</span></a>
+        <a class="avatar-back" href="/">Back to portfolio</a>
+      </header>
+      <section class="avatar-layout" aria-labelledby="avatar-title">
+        <div class="avatar-copy">
+          <p class="avatar-eyebrow">FIRST 3D TRIAL / HEAD ONLY</p>
+          <h1 id="avatar-title">A head that<br /><em>feels like me.</em></h1>
+          <p class="avatar-description">A first interactive likeness built from my photos. Rotate the head to inspect its shape, then tap it to say hello.</p>
+          <div class="avatar-actions">
+            <button id="greet" class="avatar-greet" type="button">Say hello</button>
+            <button id="reset" class="avatar-reset" type="button">Face forward</button>
+          </div>
+          <p id="avatar-caption" class="avatar-caption" aria-live="polite">Drag to turn · Click the head to greet</p>
+        </div>
+        <div class="avatar-stage-wrap">
+          <div id="avatar-stage" class="avatar-stage" aria-label="Interactive 3D head of Nayan Suthar" role="img"></div>
+          <span class="stage-corner corner-tl" aria-hidden="true"></span>
+          <span class="stage-corner corner-br" aria-hidden="true"></span>
+          <div class="stage-label">NAYAN / V1</div>
+          <div class="stage-orbit" aria-hidden="true"></div>
+        </div>
+      </section>
+      <footer class="avatar-footer"><span>EARLY PROTOTYPE</span><span>PHOTO-BASED FACE MESH + INTERACTIVE 3D</span></footer>
+    </main>
+  </body>
+</html>
