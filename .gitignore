@@ -5,4 +5,5 @@ preview-*.png
 outputs/
 node_modules/
 .env.audit.local
+references/avatar/
 .vite/
