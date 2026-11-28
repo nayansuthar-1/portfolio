@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nayan-suthar-obsidian-portfolio.skippingsmile128.chatgpt.site/sitemap.xml

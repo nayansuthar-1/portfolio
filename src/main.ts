@@ -98,6 +98,14 @@ window.addEventListener(
 updateNavigation();
 
 const reveals = document.querySelectorAll<HTMLElement>(".reveal");
+function animateHeroEntrance(): void {
+  animate(
+    ".hero h1 > span",
+    { opacity: [0, 1], transform: ["translateY(35px)", "translateY(0px)"] },
+    { duration: 0.9, delay: stagger(0.12), ease: [0.2, 0.75, 0.2, 1] },
+  );
+}
+
 if (reducedMotion.matches) {
   reveals.forEach((element) => element.classList.add("visible"));
 } else {
@@ -108,12 +116,6 @@ if (reducedMotion.matches) {
       element.classList.add("visible");
     },
     { margin: "0px 0px -40px 0px" },
-  );
-
-  animate(
-    ".hero h1 > span",
-    { opacity: [0, 1], transform: ["translateY(35px)", "translateY(0px)"] },
-    { duration: 0.9, delay: stagger(0.12), ease: [0.2, 0.75, 0.2, 1] },
   );
 
   const progress = document.querySelector<HTMLElement>(".scroll-progress");
@@ -129,6 +131,105 @@ document.querySelectorAll<HTMLElement>("[data-year]").forEach((year) => {
 const avatarWidget = document.querySelector<HTMLElement>("#avatar-widget");
 const avatarTrigger = document.querySelector<HTMLButtonElement>("#avatar-trigger");
 const avatarMessage = document.querySelector<HTMLElement>("#avatar-message");
+const introScreen = document.querySelector<HTMLElement>("#intro-screen");
+const introLogo = document.querySelector<HTMLElement>("#intro-logo");
+
+async function playIntro(): Promise<void> {
+  const backdrop = introScreen?.querySelector<HTMLElement>(".intro-backdrop");
+  const colorLogo = introLogo?.querySelector<HTMLImageElement>(".intro-logo-color");
+
+  try {
+    if (!introScreen || !introLogo || !backdrop || !colorLogo || !avatarTrigger) {
+      return;
+    }
+
+    header!.inert = true;
+    main!.inert = true;
+    if (avatarWidget) avatarWidget.inert = true;
+    document.body.setAttribute("aria-busy", "true");
+
+    await Promise.all(
+      [...introLogo.querySelectorAll("img")].map((image) => image.decode()),
+    );
+
+    await introLogo.animate(
+      [
+        { opacity: 0, transform: "translateY(20px) scale(0.86)" },
+        { opacity: 1, transform: "translateY(0) scale(1)" },
+      ],
+      { duration: 450, easing: "cubic-bezier(0.2, 0.75, 0.2, 1)", fill: "forwards" },
+    ).finished;
+
+    await colorLogo.animate(
+      [
+        { clipPath: "inset(0 0 100% 0)" },
+        { clipPath: "inset(0 0 0% 0)" },
+      ],
+      { duration: 1250, easing: "ease-in-out", fill: "forwards" },
+    ).finished;
+
+    const from = introLogo.getBoundingClientRect();
+    const to = avatarTrigger.getBoundingClientRect();
+    const moveX = to.left + to.width / 2 - (from.left + from.width / 2);
+    const moveY = to.top + to.height / 2 - (from.top + from.height / 2);
+    const scale = to.width / from.width;
+
+    document.documentElement.classList.add("intro-revealing");
+    const flight = introLogo.animate(
+      [
+        { transform: "translate(0, 0) scale(1)" },
+        { transform: `translate(${moveX}px, ${moveY}px) scale(${scale})` },
+      ],
+      { duration: 850, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
+    );
+    backdrop.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 850,
+      easing: "ease-in-out",
+      fill: "forwards",
+    });
+    document.querySelector<HTMLElement>(".hero-image")?.animate(
+      [{ opacity: 0 }, { opacity: 1 }],
+      { duration: 850, fill: "forwards" },
+    );
+    document.querySelector<HTMLElement>(".hero-content")?.animate(
+      [
+        { opacity: 0, transform: "translateY(25px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ],
+      { duration: 850, easing: "cubic-bezier(0.2, 0.75, 0.2, 1)", fill: "forwards" },
+    );
+    document.querySelector<HTMLElement>(".hero-bottom")?.animate(
+      [
+        { opacity: 0, transform: "translateY(20px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ],
+      { duration: 850, delay: 120, easing: "ease-out", fill: "forwards" },
+    );
+    header!.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 750,
+      delay: 180,
+      fill: "forwards",
+    });
+    animateHeroEntrance();
+    await flight.finished;
+  } catch {
+    // Always reveal the portfolio if an image or animation cannot load.
+  } finally {
+    document.documentElement.classList.remove("intro-pending", "intro-revealing");
+    introScreen?.remove();
+    header!.inert = false;
+    main!.inert = false;
+    if (avatarWidget) avatarWidget.inert = false;
+    document.body.removeAttribute("aria-busy");
+  }
+}
+
+if (document.documentElement.classList.contains("intro-pending")) {
+  void playIntro();
+} else {
+  introScreen?.remove();
+  if (!reducedMotion.matches) animateHeroEntrance();
+}
 
 if (avatarWidget && avatarTrigger && avatarMessage) {
   const closeGreeting = () => {
