@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nayan-suthar-obsidian-portfolio.skippingsmile128.chatgpt.site/sitemap.xml
+Sitemap: https://nayan-suthar-portfolio.vercel.app/sitemap.xml
