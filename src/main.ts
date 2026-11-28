@@ -49,23 +49,64 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !mobileNav.hidden) closeMenu(true);
 });
 const desktopBreakpoint = window.matchMedia("(min-width: 901px)");
-desktopBreakpoint.addEventListener("change", (event) => {
-  if (event.matches) closeMenu();
-});
-
 let ticking = false;
 let previousScrollY = window.scrollY;
+const hero = document.querySelector<HTMLElement>("#home")!;
+const desktopNav = header.querySelector<HTMLElement>(".desktop-nav");
+const socialNav = header.querySelector<HTMLElement>(".social-nav");
+let navHideTimer: number | undefined;
+
+function clearNavHideTimer(): void {
+  window.clearTimeout(navHideTimer);
+  navHideTimer = undefined;
+}
+
+function navIsInUse(): boolean {
+  return [desktopNav, socialNav].some(
+    (nav) => nav && (nav.matches(":hover") || nav.contains(document.activeElement)),
+  );
+}
+
+function scheduleNavHide(): void {
+  clearNavHideTimer();
+  if (!desktopBreakpoint.matches || window.scrollY < hero.offsetHeight - 20) return;
+
+  navHideTimer = window.setTimeout(() => {
+    navHideTimer = undefined;
+    if (desktopBreakpoint.matches && window.scrollY >= hero.offsetHeight - 20 && !navIsInUse()) {
+      header!.classList.add("header-offscreen");
+    }
+  }, 1500);
+}
+
+for (const nav of [desktopNav, socialNav]) {
+  nav?.addEventListener("pointerenter", clearNavHideTimer);
+  nav?.addEventListener("pointerleave", scheduleNavHide);
+  nav?.addEventListener("focusin", clearNavHideTimer);
+  nav?.addEventListener("focusout", scheduleNavHide);
+}
+
+desktopBreakpoint.addEventListener("change", (event) => {
+  clearNavHideTimer();
+  header!.classList.remove("header-offscreen");
+  if (event.matches) closeMenu();
+  updateNavigation();
+});
 
 function updateNavigation(): void {
   const y = window.scrollY;
   header!.classList.toggle("scrolled", y > 40);
-  const hero = document.querySelector<HTMLElement>("#home")!;
   if (!desktopBreakpoint.matches || y < hero.offsetHeight - 20) {
+    clearNavHideTimer();
     header!.classList.remove("header-offscreen");
   } else if (y > previousScrollY + 3) {
-    header!.classList.add("header-offscreen");
+    clearNavHideTimer();
+    if (!navIsInUse()) header!.classList.add("header-offscreen");
   } else if (y < previousScrollY - 3) {
     header!.classList.remove("header-offscreen");
+    scheduleNavHide();
+  } else if (!header!.classList.contains("header-offscreen")) {
+    scheduleNavHide();
   }
   previousScrollY = y;
   const active = [...sections]
