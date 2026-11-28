@@ -2,6 +2,7 @@ import "@fontsource/bebas-neue";
 import "@fontsource-variable/dm-sans";
 import { animate, inView, scroll, stagger } from "motion";
 import "./styles.css";
+import "./audit";
 
 const header = document.querySelector<HTMLElement>("#site-header");
 const menuButton = document.querySelector<HTMLButtonElement>(".menu-toggle");
@@ -53,11 +54,20 @@ desktopBreakpoint.addEventListener("change", (event) => {
 });
 
 let ticking = false;
-let scrollIdleTimer: number | undefined;
+let previousScrollY = window.scrollY;
 
 function updateNavigation(): void {
   const y = window.scrollY;
   header!.classList.toggle("scrolled", y > 40);
+  const hero = document.querySelector<HTMLElement>("#home")!;
+  if (!desktopBreakpoint.matches || y < hero.offsetHeight - 20) {
+    header!.classList.remove("header-offscreen");
+  } else if (y > previousScrollY + 3) {
+    header!.classList.add("header-offscreen");
+  } else if (y < previousScrollY - 3) {
+    header!.classList.remove("header-offscreen");
+  }
+  previousScrollY = y;
   const active = [...sections]
     .reverse()
     .find(
@@ -78,13 +88,6 @@ function updateNavigation(): void {
 window.addEventListener(
   "scroll",
   () => {
-    if (desktopBreakpoint.matches) {
-      header.classList.add("is-scrolling");
-      window.clearTimeout(scrollIdleTimer);
-      scrollIdleTimer = window.setTimeout(() => {
-        header.classList.remove("is-scrolling");
-      }, 320);
-    }
     if (!ticking) {
       window.requestAnimationFrame(updateNavigation);
       ticking = true;

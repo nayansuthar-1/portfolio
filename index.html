@@ -20,6 +20,7 @@
         >NS<span class="wordmark-dot">.</span></a
       >
       <nav class="social-nav" aria-label="Contact and social links">
+        <button class="audit-header-link" type="button" data-open-audit>Free Website Audit</button>
         <div class="social-item">
           <a
             class="social-icon"
@@ -108,6 +109,7 @@
       hidden
     >
       <a href="#about">About</a>
+      <button type="button" data-open-audit>Free Website Audit</button>
       <a href="#skills">Skills</a>
       <a href="#work">Work</a>
       <a href="#education">Education</a>
@@ -115,6 +117,27 @@
       <a href="#collaboration">Collaborate</a>
       <a href="#contact">Contact</a>
     </nav>
+
+    <div class="audit-overlay" id="audit-overlay" hidden>
+      <section class="audit-dialog" role="dialog" aria-modal="true" aria-labelledby="audit-title">
+        <button class="audit-close" type="button" aria-label="Close website audit">×</button>
+        <span class="audit-kicker">FREE WEBSITE AUDIT</span>
+        <h2 id="audit-title">See how your site performs.</h2>
+        <form id="audit-lead-form">
+          <label>Your name <input name="name" autocomplete="name" required maxlength="100" /></label>
+          <label>Email address <input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+          <label>Company name <input name="company" autocomplete="organization" required maxlength="120" /></label>
+          <label><span>Website <small>(optional for now)</small></span><input name="website" type="text" inputmode="url" autocomplete="url" placeholder="example.com" maxlength="2048" /></label>
+          <button class="audit-submit" type="submit">Continue to audit</button>
+        </form>
+        <form id="audit-url-form" hidden>
+          <label>Website to audit <input name="website" type="text" inputmode="url" autocomplete="url" placeholder="example.com" required maxlength="2048" /></label>
+          <button class="audit-submit" type="submit">Run website audit</button>
+        </form>
+        <p class="audit-status" id="audit-status" role="status" aria-live="polite"></p>
+        <div class="audit-results" id="audit-results" hidden></div>
+      </section>
+    </div>
 
     <main id="main">
       <section class="hero" id="home" aria-labelledby="hero-title">

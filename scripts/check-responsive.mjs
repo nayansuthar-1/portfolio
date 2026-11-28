@@ -62,6 +62,20 @@ try {
       errors.push("The page background is not solid black.");
     }
 
+    if (width > 900) await page.locator(".audit-header-link").click();
+    else {
+      await page.locator(".menu-toggle").click();
+      await page.locator('.mobile-nav [data-open-audit]').click();
+    }
+    const websiteInput = page.locator('#audit-lead-form input[name="website"]');
+    await websiteInput.fill("hybridmonks.com");
+    await page.locator("#audit-title").click();
+    if ((await websiteInput.inputValue()) !== "https://hybridmonks.com/") {
+      errors.push("Website input did not add https:// to a bare domain.");
+    }
+    await page.locator(".audit-close").click();
+    if (width <= 900) await page.locator(".menu-toggle").click();
+
     if (width > 900) {
       const firstLetter = page.locator(".hero-letter").first();
       const secondLetter = page.locator(".hero-letter").nth(1);
@@ -84,19 +98,19 @@ try {
       await secondLetter.hover();
 
       await page.evaluate(() => window.scrollTo(0, 200));
-      await page.waitForTimeout(150);
-      const fadingOut = await page
-        .locator(".desktop-nav")
-        .evaluate((element) => Number(getComputedStyle(element).opacity));
-      if (fadingOut >= 0.99) {
-        errors.push("Desktop navigation did not fade while scrolling.");
+      await page.waitForTimeout(400);
+      if (await page.locator("#site-header").evaluate((element) => element.classList.contains("header-offscreen"))) {
+        errors.push("Header disappeared while the hero was visible.");
       }
-      await page.waitForTimeout(1200);
-      const fadedIn = await page
-        .locator(".desktop-nav")
-        .evaluate((element) => Number(getComputedStyle(element).opacity));
-      if (fadedIn < 0.98) {
-        errors.push("Desktop navigation did not return after scrolling.");
+      await page.evaluate(() => window.scrollTo(0, window.innerHeight + 400));
+      await page.waitForTimeout(400);
+      if (!(await page.locator("#site-header").evaluate((element) => element.classList.contains("header-offscreen")))) {
+        errors.push("Header did not slide away below the hero.");
+      }
+      await page.evaluate(() => window.scrollBy(0, -100));
+      await page.waitForTimeout(400);
+      if (await page.locator("#site-header").evaluate((element) => element.classList.contains("header-offscreen"))) {
+        errors.push("Header did not return on upward scroll.");
       }
 
       const socialItems = page.locator(".social-item");

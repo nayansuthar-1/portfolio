@@ -4,4 +4,5 @@ preview-*.png
 *.tar.gz
 outputs/
 node_modules/
+.env.audit.local
 .vite/

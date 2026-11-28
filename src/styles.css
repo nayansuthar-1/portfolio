@@ -149,12 +149,14 @@ img {
 .mobile-nav[hidden] {
   display: none;
 }
-.mobile-nav a {
+.mobile-nav a,
+.mobile-nav button {
   font-family: var(--display);
   font-size: clamp(2.5rem, 9vw, 4.5rem);
   line-height: 1.05;
   border-bottom: 1px solid #333;
 }
+.mobile-nav button { padding: 0; border-top: 0; border-right: 0; border-left: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
 .hero {
   height: 100svh;
   min-height: 650px;
@@ -1342,6 +1344,65 @@ button:focus-visible {
   letter-spacing: 0;
   text-transform: none;
 }
+.audit-header-link {
+  align-self: center;
+  border: 1px solid #aaa;
+  border-radius: 2px;
+  padding: 8px 12px;
+  color: #fff;
+  background: #111b;
+  font: 600 0.8rem var(--body);
+  cursor: pointer;
+}
+.audit-header-link:hover { background: #fff; color: #111; }
+.audit-overlay[hidden], #audit-lead-form[hidden], #audit-url-form[hidden], .audit-results[hidden] { display: none; }
+.audit-overlay {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #000c;
+  backdrop-filter: blur(8px);
+}
+.audit-dialog {
+  position: relative;
+  width: min(100%, 720px);
+  max-height: min(90vh, 900px);
+  overflow-y: auto;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid #555;
+  background: #111;
+  color: #f2f2f2;
+  box-shadow: 0 30px 90px #0009;
+  scrollbar-width: none;
+}
+.audit-dialog::-webkit-scrollbar { display: none; }
+.audit-close { position: absolute; top: 15px; right: 20px; border: 0; background: transparent; color: #fff; font-size: 2rem; cursor: pointer; }
+.audit-kicker { font-size: 0.82rem; letter-spacing: .16em; color: #aaa; }
+.audit-dialog h2 { margin: 15px 0; font: 400 clamp(2.4rem, 6vw, 4rem)/.95 var(--display); text-transform: uppercase; }
+.audit-intro { max-width: 560px; color: #bbb; line-height: 1.55; }
+#audit-lead-form, #audit-url-form { display: grid; gap: 18px; margin-top: 28px; }
+.audit-dialog label { display: grid; gap: 8px; font-size: .95rem; }
+.audit-dialog label span { color: #aaa; font-size: .85rem; }
+.audit-dialog label small { color: #aaa; font-size: .85rem; font-weight: 400; }
+.audit-dialog input { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #666; border-radius: 2px; background: #1e1e1e; color: #fff; font: inherit; }
+.audit-dialog input:focus { outline: 2px solid #fff; outline-offset: 2px; }
+.audit-submit { min-height: 48px; border: 1px solid #fff; background: #fff; color: #111; font: 700 .95rem var(--body); cursor: pointer; }
+.audit-submit:disabled { opacity: .55; cursor: wait; }
+.audit-status { min-height: 1.5em; color: #ddd; }
+.audit-results { border-top: 1px solid #555; padding-top: 16px; overflow-wrap: anywhere; }
+.audit-results h3 { font-size: 1.1rem; }
+.audit-results section { margin: 28px 0; }
+.audit-results h4 { font-size: 1.2rem; }
+.audit-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.audit-scores div { display: grid; gap: 5px; padding: 12px 7px; border: 1px solid #555; text-align: center; }
+.audit-scores strong { font-size: 1.5rem; }
+.audit-scores span { color: #bbb; font-size: .76rem; overflow-wrap: anywhere; }
+.audit-results li { margin: 8px 0; line-height: 1.4; }
+.audit-results a { color: #fff; text-decoration: underline; }
+@media (max-width: 600px) { .audit-scores { grid-template-columns: repeat(2, 1fr); } }
 .social-item {
   position: relative;
   display: flex;
@@ -1535,17 +1596,18 @@ body::-webkit-scrollbar {
   height: 0;
 }
 @media (min-width: 901px) {
-  .desktop-nav {
+  .desktop-nav, .social-nav {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
     transition:
-      transform 0.85s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.8s ease-in-out;
+      transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
+      opacity 0.35s ease;
     will-change: transform, opacity;
   }
-  .site-header.is-scrolling .desktop-nav {
+  .site-header.header-offscreen .desktop-nav,
+  .site-header.header-offscreen .social-nav {
     opacity: 0;
-    transform: translateX(calc(100% + 4.5vw));
+    transform: translateY(-32px);
     pointer-events: none;
   }
 }
