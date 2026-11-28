@@ -1796,3 +1796,21 @@ body::-webkit-scrollbar {
     font-size: 0.65rem;
   }
 }
+
+/* The supplied portrait is a transparent cutout on the hero's black canvas. */
+.hero { background: #000; }
+.hero-image {
+  transform: none;
+  object-fit: cover;
+  object-position: left center;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.hero-shade { background: none; }
+@media (max-width: 900px) {
+  .hero-image { object-position: 45% center; }
+}
+@media (max-width: 700px) {
+  .hero-content { top: 20%; }
+}
