@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/audit.js": { "maxDuration": 60 },
+    "api/audit-lead.js": { "maxDuration": 20 }
+  }
+}

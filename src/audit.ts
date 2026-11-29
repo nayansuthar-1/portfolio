@@ -34,8 +34,13 @@ document.addEventListener("keydown", (event) => {
 
 async function post(path: string, data: object) {
   const response = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
-  const body = await response.json() as Record<string, any>;
-  if (!response.ok) throw new Error(body.error || "Something went wrong. Please try again.");
+  let body: Record<string, any>;
+  try {
+    body = await response.json() as Record<string, any>;
+  } catch {
+    throw new Error("The audit service is temporarily unavailable. Please email me at nayansuthar969@gmail.com.");
+  }
+  if (!response.ok) throw new Error(typeof body.error === "string" ? body.error : "Something went wrong. Please try again.");
   return body;
 }
 function setBusy(form: HTMLFormElement, busy: boolean) {

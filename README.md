@@ -24,7 +24,11 @@ Open the local URL printed by Vite.
 npm run build
 ```
 
-Upload the generated `dist/` folder to any static host. The Vite base path is relative, so the build can also be served from a subdirectory. No server, environment variables, or database are required.
+Upload the generated `dist/` folder to a static host for the portfolio pages. The website audit form also needs the serverless routes in `api/`; a static-only upload cannot run audits. Vercel deploys these routes alongside the Vite site.
+
+## Website audit on Vercel
+
+Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `AUDIT_NOTIFY_EMAIL`, and `AUDIT_TOKEN_SECRET` in the Vercel project's Production environment, then redeploy. `PAGESPEED_API_KEY` is optional but recommended. See `.env.example` for the non-secret defaults. Keep credentials out of Git. The lead endpoint sends the contact details to `AUDIT_NOTIFY_EMAIL`, then issues a short-lived token for the PageSpeed audit. If the configuration is missing, the form displays a clear contact message instead of a JSON parsing error.
 
 ## Edit the portfolio
 
